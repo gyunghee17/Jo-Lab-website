@@ -16,9 +16,12 @@
   --accent-soft:#eaf0f8;
 
   /* --- Type --- */
-  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
-          "Noto Sans KR", Helvetica, Arial, sans-serif;
+  --sans: "IBM Plex Sans", "Pretendard Variable", Pretendard, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR",
+          Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* 한국어 페이지는 한글 글꼴을 라틴 글꼴 뒤에 덧붙여 씁니다.
+     영문 글자는 그대로 IBM Plex Sans로 나옵니다. */
 
   --maxw: 1120px;
 
@@ -77,6 +80,15 @@ p  { margin: 0 0 .95em; }
 /* ============================================================
    Header / Navigation
    ============================================================ */
+/* 한글은 단어 중간에서 줄이 끊기면 읽기 나빠집니다. 어절 단위로만 끊습니다. */
+html[lang="ko"] body { word-break: keep-all; }
+/* 제목의 17ch는 영문 기준 폭이라 한글에서는 너무 좁습니다. */
+html[lang="ko"] .hero h1 { max-width: 100%; }
+/* 자간 넓히기는 영문 소문자용이라 한글에서는 글자가 흩어져 보입니다. */
+html[lang="ko"] .brand-sub,
+html[lang="ko"] .eyebrow,
+html[lang="ko"] .person .role { letter-spacing: .01em; }
+
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: rgba(255,255,255,.94);
@@ -84,9 +96,18 @@ p  { margin: 0 0 .95em; }
   border-bottom: 1px solid var(--rule);
 }
 .site-header .wrap {
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: flex-start;
   min-height: 76px; gap: 24px;
 }
+/* 메뉴를 오른쪽 끝으로 밀고, 언어 전환 버튼이 그 뒤에 붙습니다. */
+nav.main-nav { margin-left: auto; }
+.lang-switch {
+  flex: none; font-size: .8rem; color: var(--ink-soft);
+  border: 1px solid var(--rule); border-radius: 6px;
+  padding: 5px 11px; text-decoration: none; white-space: nowrap;
+  transition: color .15s, border-color .15s;
+}
+.lang-switch:hover { color: var(--ink); border-color: var(--ink-faint); text-decoration: none; }
 .brand a { display: flex; align-items: center; gap: 13px; color: var(--ink); text-decoration: none; }
 .brand-logo { width: 38px; height: 38px; flex: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
@@ -117,7 +138,9 @@ nav.main-nav a.active { color: var(--ink); border-bottom-color: var(--accent); }
   font-family: var(--mono); font-size: .8rem; color: var(--ink);
 }
 @media (max-width: 900px) {
-  .nav-toggle { display: block; }
+  .nav-toggle { display: block; order: 1; }
+  nav.main-nav { margin-left: 0; }
+  .lang-switch { margin-left: auto; }
   nav.main-nav {
     position: absolute; top: 100%; left: 0; right: 0;
     background: #fff; border-bottom: 1px solid var(--rule); display: none;
@@ -264,6 +287,8 @@ section.block:not(.tinted):has(+ section.block.tinted) { padding-bottom: 28px; }
 }
 .person .portrait img { width: 100%; height: 100%; object-fit: cover; }
 .person h3 { margin-bottom: .15em; font-size: 1.06rem; }
+/* 이름 뒤 괄호 안의 한글 이름. 영문 이름보다 한 단계 여리게. */
+.person h3 .name-ko { font-size: .95em; font-weight: 400; color: var(--ink-soft); }
 .person .role {
   font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
   color: var(--accent); margin-bottom: .6em;
